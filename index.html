@@ -1,40 +1,49 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14100d"><title>The Annyeong BBQ · คิวออนไลน์</title>
+<meta name="theme-color" content="#6f1216"><title>The Annyeong BBQ · คิวออนไลน์</title>
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14100d;--card:#211a15;--line:#3a2f26;--gold:#f2b24a;--fire:#ff6a1a;--txt:#f6efe7;--mute:#a8998b}
-*{box-sizing:border-box}body{margin:0;font-family:'Prompt',system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
-.hero{position:relative;height:210px;background:linear-gradient(160deg,#3b1d0c,#14100d 70%);background-size:cover;background-position:center;display:flex;align-items:flex-end}
-.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,13,.25),rgba(20,16,13,.55) 55%,var(--bg))}
-.brand{position:relative;z-index:1;padding:0 22px 16px;display:flex;align-items:center;gap:14px;width:100%}
-.brand img{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.85);object-fit:cover;background:#000}
-.brand h1{margin:0;font-size:21px;font-weight:800;letter-spacing:.04em;line-height:1.15}.brand small{display:block;color:var(--gold);font-weight:500;font-size:13px;letter-spacing:.02em}
-.seg{position:absolute;z-index:2;top:14px;right:14px;display:flex;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px;backdrop-filter:blur(6px)}
-.seg button{border:0;background:transparent;color:#fff;font:600 13px 'Prompt',sans-serif;padding:6px 14px;border-radius:999px}.seg button.on{background:var(--gold);color:#201405}
-.wrap{max-width:460px;margin:0 auto;padding:6px 18px 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
-.card h2{margin:0 0 4px;font-size:18px}.card p.s{margin:0 0 6px;color:var(--mute);font-size:13px}
+:root{--maroon:#6f1216;--red:#c4161c;--cream:#fbf4e6;--card:#fff;--line:#eadfcb;--gold:#f6c445;--ink:#2a1a14;--mute:#8a776a;--green:#12893d}
+*{box-sizing:border-box}body{margin:0;font-family:'Prompt',system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+.hero{position:relative;height:200px;background:var(--maroon) url(hero.jpg) center/cover}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,8,10,.35),rgba(60,8,10,.15) 45%,rgba(111,18,22,.92))}
+.seg{position:absolute;z-index:2;top:12px;right:12px;display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.seg button{border:0;background:transparent;color:var(--maroon);font:600 13px 'Prompt',sans-serif;padding:6px 14px;border-radius:999px}.seg button.on{background:var(--red);color:#fff}
+.brand{position:absolute;z-index:1;left:0;right:0;bottom:-34px;display:flex;align-items:flex-end;gap:12px;padding:0 18px}
+.brand .lg{width:92px;height:74px;border-radius:16px;background:#fff url(logo.png) center/86% no-repeat;box-shadow:0 6px 18px rgba(60,8,10,.3);flex:none}
+.brand h1{margin:0 0 40px;font-size:20px;font-weight:800;letter-spacing:.03em;color:#fff;line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,.5)}.brand small{display:block;color:var(--gold);font-weight:500;font-size:13px}
+.wrap{max-width:480px;margin:0 auto;padding:50px 16px 36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(111,18,22,.06)}
+.card h2{margin:0 0 4px;font-size:19px;color:var(--maroon)}.card p.s{margin:0 0 4px;color:var(--mute);font-size:13.5px}
 label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#120e0b;color:var(--txt);font:500 17px 'Prompt',sans-serif;outline:none}input:focus{border-color:var(--gold)}
-.pax{display:flex;align-items:center;gap:12px}.pax button{width:56px;height:52px;border-radius:12px;border:1px solid var(--line);background:#120e0b;color:var(--gold);font-size:26px}.pax span{flex:1;text-align:center;font-size:30px;font-weight:800}
-.go{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;font:800 18px 'Prompt',sans-serif;color:#fff;background:linear-gradient(135deg,var(--fire),#e0421a);box-shadow:0 8px 24px rgba(255,106,26,.28)}.go:disabled{opacity:.55}
-.ghost{width:100%;padding:13px;border-radius:12px;background:transparent;border:1px solid var(--line);color:var(--mute);font:500 14px 'Prompt',sans-serif;margin-top:4px}
-.err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:10px}.hide{display:none!important}.center{text-align:center}
-.ticket{padding:0;overflow:hidden;text-align:center}.ticket .top{padding:22px 20px 16px}.lab{color:var(--mute);font-size:14px;letter-spacing:.06em}
-.num{font-size:112px;font-weight:800;line-height:1;color:var(--gold);margin:6px 0 4px;font-variant-numeric:tabular-nums}
-.msg{font-size:16px;font-weight:500}.cut{border-top:2px dashed var(--line);position:relative}
-.cut:before,.cut:after{content:'';position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg)}.cut:before{left:-12px}.cut:after{right:-12px}
-.stats{display:flex}.stats div{flex:1;padding:16px 8px}.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font-size:30px;font-weight:800}.stats small{color:var(--mute);font-size:12px}
-.called{background:linear-gradient(160deg,#0f7a37,#0a4f24);border-color:#19a04c;animation:pulse 1.1s infinite alternate}.called .num{color:#fff}.called .lab{color:#c9f3d7}
-@keyframes pulse{to{box-shadow:0 0 0 6px rgba(25,160,76,.25)}}
+input{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:#fffdf8;color:var(--ink);font:500 17px 'Prompt',sans-serif;outline:none}input:focus{border-color:var(--red)}
+.pax{display:flex;align-items:center;gap:12px}.pax button{width:58px;height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fffdf8;color:var(--red);font-size:26px}.pax span{flex:1;text-align:center;font-size:30px;font-weight:800}
+.go{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;font:800 18px 'Prompt',sans-serif;color:#fff;background:linear-gradient(135deg,#d81f26,#a50f15);box-shadow:0 8px 22px rgba(196,22,28,.3)}.go:disabled{opacity:.55}
+.ghost{width:100%;padding:13px;border-radius:12px;background:transparent;border:1.5px solid var(--line);color:var(--mute);font:500 14px 'Prompt',sans-serif;margin-top:4px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:10px}.hide{display:none!important}.center{text-align:center}
+.ticket{padding:0;overflow:hidden;text-align:center;border:0;box-shadow:0 10px 30px rgba(111,18,22,.16)}
+.ticket .top{padding:22px 20px 16px;background:linear-gradient(160deg,#7d161a,#5a0d11);color:#fff}.lab{color:#f3d9b0;font-size:14px;letter-spacing:.06em}
+.num{font-size:116px;font-weight:800;line-height:1;color:var(--gold);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.msg{font-size:16px;font-weight:500}.cut{border-top:2px dashed var(--line);position:relative;background:#fff}
+.cut:before,.cut:after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--cream)}.cut:before{left:-11px}.cut:after{right:-11px}
+.stats{display:flex;background:#fff}.stats div{flex:1;padding:16px 8px}.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font-size:30px;font-weight:800;color:var(--maroon)}.stats small{color:var(--mute);font-size:12px}
+.called .top{background:linear-gradient(160deg,#16a04a,#0b6a2e);animation:pulse 1s infinite alternate}.called .num{color:#fff}.called .lab{color:#d5f6e0}
+@keyframes pulse{to{filter:brightness(1.18)}}
 .note{color:var(--mute);font-size:12.5px;text-align:center;line-height:1.6;margin:10px 6px}
+.price{display:flex;gap:8px;margin-top:10px}.price div{flex:1;background:#fff7e8;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.price b{display:block;font-size:22px;font-weight:800;color:var(--red);line-height:1.1}.price small{font-size:11.5px;color:var(--mute);line-height:1.3;display:block}
+.sec{font-size:15px;font-weight:600;color:var(--maroon);margin:22px 4px 10px;display:flex;justify-content:space-between;align-items:baseline}.sec span{font-size:12px;font-weight:400;color:var(--mute)}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 2px 12px;margin:0 -16px;padding-left:16px;padding-right:16px;-webkit-overflow-scrolling:touch}
+.gal a{flex:none;width:78%;scroll-snap-align:center;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(111,18,22,.1)}.gal img{display:block;width:100%;height:auto}
+footer{text-align:center;color:var(--mute);font-size:11.5px;padding:8px 0 0}
 </style></head><body>
-<div class="hero" id="hero">
+<div class="hero">
   <div class="seg"><button id="l_th" onclick="setLang('th')">ไทย</button><button id="l_en" onclick="setLang('en')">EN</button></div>
-  <div class="brand"><img id="logo" src="logo.png" alt="" onerror="this.style.display='none'"><div><h1>THE ANNYEONG BBQ</h1><small data-t="sub"></small></div></div>
+  <div class="brand"><div class="lg"></div><div><h1>THE ANNYEONG BBQ<small data-t="sub"></small></h1></div></div>
 </div>
 <div class="wrap">
+<div id="load" class="note" data-t="loading"></div>
 <div id="form" class="card hide">
   <h2 data-t="title"></h2><p class="s" data-t="desc"></p>
   <label data-t="name"></label><input id="name" maxlength="40" autocomplete="name">
@@ -45,7 +54,6 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);ba
   <button class="go" id="go" onclick="join()" data-t="join"></button>
 </div>
 <div id="closed" class="card center hide"><h2 data-t="closed"></h2><p class="s" data-t="closed2"></p></div>
-<div id="load" class="note" data-t="loading"></div>
 <div id="ticket" class="hide">
   <div class="card ticket" id="tcard">
     <div class="top"><div class="lab" data-t="yourq"></div><div class="num" id="no">-</div><div class="msg" id="msg"></div></div>
@@ -55,6 +63,9 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);ba
   <button class="ghost" id="cx" onclick="cancel()" data-t="cancel"></button>
   <button class="go hide" id="again" onclick="reset()" data-t="again"></button>
 </div>
+<div class="sec"><b data-t="g_menu"></b><span data-t="g_hint"></span></div>
+<div class="gal" id="gal"></div>
+<footer>The Annyeong BBQ · Korean BBQ Buffet · LINE @theannyeongbbq</footer>
 </div>
 <script src="api.js"></script>
 <script>
@@ -62,29 +73,32 @@ var UID=qp('uid'),TOKEN=qp('t'),L='th',P=2,last=null;
 var T={
  th:{sub:'สาขาต้นสัก · คิวออนไลน์',title:'รับคิวออนไลน์',desc:'กรอกข้อมูลเพื่อรับหมายเลขคิว ไม่ต้องยืนรอหน้าร้าน',name:'ชื่อ',phone:'เบอร์โทรศัพท์',pax:'จำนวนลูกค้า',join:'รับคิว',closed:'ขณะนี้ปิดรับคิวแล้วครับ',closed2:'กรุณาติดต่อพนักงานหน้าร้าน',loading:'กำลังโหลด…',
   yourq:'หมายเลขคิวของคุณ',ahead:'คิวก่อนหน้า',nowc:'กำลังเรียก',guests:'ท่าน',cancel:'ยกเลิกคิว',again:'รับคิวใหม่',keep:'เปิดหน้านี้ค้างไว้ หน้าจอจะแจ้งเตือนเมื่อถึงคิวของคุณ',
+  g_menu:'เมนูและโปรโมชั่น',g_hint:'เลื่อนดู · แตะเพื่อขยาย',
   inv:'กรุณากรอกชื่อและเบอร์โทรให้ถูกต้อง',fail:'เกิดข้อผิดพลาด กรุณาลองใหม่',conf:'ยืนยันยกเลิกคิว?',
   s_waiting:'กรุณารอสักครู่ครับ',s_called:'ถึงคิวของคุณแล้ว! เชิญที่หน้าร้านครับ',s_seated:'ขอให้อร่อยกับมื้อนี้ครับ',s_cancelled:'ยกเลิกคิวแล้ว',s_noshow:'คิวนี้ถูกข้ามแล้ว กรุณาติดต่อพนักงาน',s_none:'ไม่พบคิวของวันนี้'},
  en:{sub:'Tonsak branch · Online queue',title:'Join the queue',desc:'Get your queue number here. No need to stand in line.',name:'Name',phone:'Phone number',pax:'Number of guests',join:'Get queue number',closed:'The queue is closed right now.',closed2:'Please ask our staff at the entrance.',loading:'Loading…',
   yourq:'Your queue number',ahead:'queues ahead',nowc:'now calling',guests:'guests',cancel:'Cancel my queue',again:'Get a new queue',keep:'Keep this page open. It will alert you when it is your turn.',
+  g_menu:'Menu & promotions',g_hint:'Swipe · tap to enlarge',
   inv:'Please enter a valid name and phone number.',fail:'Something went wrong. Please try again.',conf:'Cancel your queue?',
   s_waiting:'Please wait a moment.',s_called:'It\'s your turn! Please come to the entrance.',s_seated:'Enjoy your meal!',s_cancelled:'Queue cancelled.',s_noshow:'This queue was skipped. Please see our staff.',s_none:'No queue found for today.'}
 };
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function gallery(){$('gal').innerHTML=[MENU[L]].concat(PROMOS).map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" loading="lazy" alt=""></a>'}).join('')}
 function setLang(l){L=l;store('lang',l);document.documentElement.lang=l;$('l_th').className=l==='th'?'on':'';$('l_en').className=l==='en'?'on':'';
-  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T[L][e.getAttribute('data-t')]});if(last)show(last)}
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T[L][e.getAttribute('data-t')]});gallery();if(last)show(last)}
 function pax(d){P=Math.max(1,Math.min(30,P+d));$('pax').textContent=P}
 function view(v){$('load').classList.add('hide');['form','closed','ticket'].forEach(function(i){$(i).classList.toggle('hide',i!==v)})}
 function join(){$('err').textContent='';$('go').disabled=true;
   api('register',[{name:$('name').value,phone:$('phone').value,pax:P,lang:L,uid:UID}],function(r){$('go').disabled=false;
     if(r.error){if(r.error==='CLOSED')view('closed');else $('err').textContent=T[L].inv;return}
-    TOKEN=r.token;store('qtoken',TOKEN);poll()},function(){$('go').disabled=false;$('err').textContent=T[L].fail})}
+    TOKEN=r.token;store('qtoken',TOKEN);window.scrollTo(0,0);poll()},function(){$('go').disabled=false;$('err').textContent=T[L].fail})}
 function show(m){var was=last&&last.status;last=m;view('ticket');
   var act=m.status==='waiting'||m.status==='called';
   $('no').textContent=m.no||'-';$('msg').textContent=T[L]['s_'+m.status]||'';$('mypax').textContent=m.pax||'-';
   $('tcard').classList.toggle('called',m.status==='called');
   $('stats').classList.toggle('hide',m.status!=='waiting');$('keep').classList.toggle('hide',m.status!=='waiting');$('ahead').textContent=m.ahead;
   $('cx').classList.toggle('hide',!act);$('again').classList.toggle('hide',act);
-  if(m.status==='called'&&was!=='called'&&navigator.vibrate)navigator.vibrate([400,150,400,150,400])}
+  if(m.status==='called'&&was!=='called'){window.scrollTo(0,0);if(navigator.vibrate)navigator.vibrate([400,150,400,150,400])}}
 function poll(){
   if(!TOKEN){api('publicState',[],function(s){view(s.open?'form':'closed')},function(){setTimeout(poll,4000)});return}
   api('mine',[TOKEN],function(m){if(m.status==='none'){reset();return}show(m)});
@@ -93,6 +107,5 @@ function cancel(){if(!confirm(T[L].conf))return;api('cancelMine',[TOKEN],show)}
 function reset(){TOKEN='';last=null;store('qtoken',null);$('ticket').classList.add('hide');$('load').classList.remove('hide');poll()}
 if(!TOKEN)TOKEN=store('qtoken')||'';
 setLang(store('lang')||((navigator.language||'th').slice(0,2)==='th'?'th':'en'));
-loadPhotos(function(p){if(p.length)$('hero').style.backgroundImage='url('+p[0]+')'});
 poll();setInterval(function(){if(TOKEN)poll()},8000);
 </script></body></html>
