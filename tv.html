@@ -1,66 +1,91 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Annyeong BBQ - Queue</title>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>The Annyeong BBQ · Queue Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:system-ui,'Sarabun',sans-serif;background:#120d0a;color:#fff;overflow:hidden}
-.grid{display:flex;height:100vh}.left{flex:3;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1f1711}
-.right{flex:2;padding:3vh 2vw;display:flex;flex-direction:column}
-.brand{font-size:4vh;color:#ffb347;font-weight:800;letter-spacing:.1em}
-.lab{font-size:5vh;opacity:.85;margin-top:2vh}.now{font-size:42vh;font-weight:900;line-height:1;color:#ffb347}
-.flash{animation:fl .6s 8 alternate}@keyframes fl{to{color:#fff;text-shadow:0 0 6vh #ff7a1a}}
-h2{font-size:3.4vh;margin:0 0 1.5vh;opacity:.8;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:1.4vh;margin-bottom:4vh}
-.chip{font-size:6vh;font-weight:800;padding:1vh 2.2vh;border-radius:1.6vh;background:#2f251c}
-.chip.c{background:#0d6b2f}.cnt{margin-top:auto;font-size:3vh;opacity:.7}
-#start{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:9}
-#start button{font-size:5vh;padding:3vh 6vh;border:0;border-radius:2vh;background:#ff7a1a;color:#fff;font-weight:800}
+:root{--bg:#100c0a;--card:#1c1612;--line:#33291f;--gold:#f2b24a;--fire:#ff6a1a;--txt:#f6efe7;--mute:#a8998b;--green:#19a04c}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:'Prompt',system-ui,sans-serif;background:radial-gradient(120vw 90vh at 20% 30%,#2a1508 0,var(--bg) 60%);color:var(--txt);overflow:hidden}
+.top{height:11vh;display:flex;align-items:center;padding:0 3vw;gap:1.6vw;border-bottom:1px solid var(--line);background:rgba(0,0,0,.35)}
+.top img{height:7.6vh;width:7.6vh;border-radius:50%;border:.3vh solid #fff;object-fit:cover;background:#000}
+.top .bn{font-size:3.6vh;font-weight:800;letter-spacing:.08em;line-height:1.1}.top .bs{font-size:1.9vh;color:var(--gold);font-weight:500;letter-spacing:.04em}
+.top .clock{margin-left:auto;font-size:4.4vh;font-weight:600;font-variant-numeric:tabular-nums}.top .date{font-size:1.8vh;color:var(--mute);text-align:right}
+.main{height:89vh;display:flex;gap:2vw;padding:2.4vh 3vw 3vh}
+.left{flex:1.25;display:flex;flex-direction:column;gap:2.2vh;min-width:0}.right{flex:1;display:flex;flex-direction:column;gap:2.2vh;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:2.4vh;overflow:hidden}
+.now{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:linear-gradient(165deg,#2b1a0e,#17110d)}
+.now .lab{font-size:3.4vh;font-weight:600;letter-spacing:.12em;color:var(--gold)}.now .lab2{font-size:2.2vh;color:var(--mute);letter-spacing:.3em;margin-top:.4vh}
+.now .num{font-size:40vh;font-weight:800;line-height:1;margin:1vh 0;font-variant-numeric:tabular-nums;text-shadow:0 1vh 6vh rgba(255,106,26,.25)}
+.now .hint{font-size:2.6vh;color:#e9dccf}.now.live{border-color:var(--fire);animation:ring 1s 10 alternate}.now.live .num{animation:pop .7s 10 alternate;color:#fff}
+@keyframes ring{to{box-shadow:0 0 0 1.2vh rgba(255,106,26,.35),inset 0 0 12vh rgba(255,106,26,.25)}}@keyframes pop{to{transform:scale(1.06);text-shadow:0 0 8vh #ff6a1a}}
+.strip{display:flex;align-items:center;gap:1.4vw;padding:1.6vh 1.6vw}.strip .t{font-size:2vh;color:var(--mute);line-height:1.3;white-space:nowrap}
+.chip{font-size:5.2vh;font-weight:800;min-width:9vh;text-align:center;padding:.6vh 1.6vh;border-radius:1.4vh;background:rgba(25,160,76,.18);border:1px solid var(--green);color:#bff0cf;font-variant-numeric:tabular-nums}
+.photo{flex:1;position:relative;min-height:0}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.photo img.on{opacity:1}
+.photo .thanks{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2vh;background:linear-gradient(165deg,#3b1d0c,#17110d)}
+.thanks b{font-size:4.2vh;color:var(--gold)}.thanks span{font-size:2.4vh;color:var(--mute);margin-top:1vh}
+.next{padding:2vh 1.6vw}.next h3{margin:0 0 1.4vh;font-size:2.4vh;font-weight:600;letter-spacing:.08em;color:var(--gold);display:flex;justify-content:space-between}.next h3 span{color:var(--mute);font-weight:400;letter-spacing:0}
+.rows{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vh}.row{background:#120e0b;border:1px solid var(--line);border-radius:1.4vh;padding:1vh 0;text-align:center}
+.row b{display:block;font-size:4.6vh;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.row small{font-size:1.7vh;color:var(--mute)}.row.first{border-color:var(--gold)}.row.first b{color:var(--gold)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:2.2vh;padding:2vh}
+.foot{display:flex;align-items:center;gap:1.4vw;padding:1.6vh 1.6vw}.foot .qr{background:#fff;padding:.8vh;border-radius:1vh;line-height:0}.foot .qt b{display:block;font-size:2.6vh}.foot .qt span{font-size:1.9vh;color:var(--mute)}
+#start{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;flex-direction:column;gap:2vh;align-items:center;justify-content:center;z-index:9}
+#start button{font:800 5vh 'Prompt',sans-serif;padding:3vh 6vh;border:0;border-radius:2vh;background:var(--fire);color:#fff}#start span{color:var(--mute);font-size:2.2vh}
 </style></head><body>
-<div id="start"><button id="sb" onclick="start()" autofocus>▶ เปิดเสียง / START</button></div>
-<div class="grid">
- <div class="left"><div class="brand">THE ANNYEONG BBQ</div><div class="lab">กำลังเรียกคิว · NOW CALLING</div><div class="now" id="now">-</div></div>
+<div id="start"><button id="sb" onclick="start()" autofocus>▶ เปิดเสียง / START</button><span>กดปุ่ม OK ที่รีโมต 1 ครั้งเพื่อเปิดเสียงเรียกคิว</span></div>
+<div class="top"><img src="logo.png" alt="" onerror="this.style.display='none'"><div><div class="bn">THE ANNYEONG BBQ</div><div class="bs">KOREAN BBQ BUFFET · สาขาต้นสัก</div></div>
+  <div class="clock"><div id="clock">--:--</div><div class="date" id="date"></div></div></div>
+<div class="main">
+ <div class="left">
+  <div class="panel now" id="nowp"><div class="lab">กำลังเรียกคิว</div><div class="lab2">NOW CALLING</div><div class="num" id="now">–</div><div class="hint">เชิญที่หน้าร้านครับ · Please come to the entrance</div></div>
+  <div class="panel strip"><div class="t">เรียกแล้ว<br>CALLED</div><div id="called" style="display:flex;gap:1vw;flex-wrap:wrap"></div></div>
+ </div>
  <div class="right">
-  <h2>เรียกแล้ว · CALLED</h2><div class="chips" id="called"></div>
-  <h2>รอคิว · WAITING</h2><div class="chips" id="wait"></div>
-  <div class="cnt" id="cnt"></div>
+  <div class="panel photo" id="photo"><div class="thanks"><b>ขอบคุณที่รอครับ</b><span>Thank you for waiting</span></div></div>
+  <div class="panel next"><h3>คิวถัดไป · NEXT <span id="cnt"></span></h3><div class="rows" id="wait"></div></div>
+  <div class="panel foot"><div class="qr" id="qr"></div><div class="qt"><b>สแกนเพื่อรับคิว / ดูคิวของคุณ</b><span>Scan to join the queue and track it on your phone</span></div></div>
  </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="api.js"></script>
 <script>
-var API_URL='https://script.google.com/macros/s/AKfycbzE0al95gG0t1Ch-8kBIAQEI36swyxsuioMnNm7-Xm04vVuWbHGpNdD9l9Qvo2XHq2n/exec';
-function api(fn,args,ok,fail){fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args||[]})})
-  .then(function(r){return r.json()}).then(function(j){if(j.ok){if(ok)ok(j.data)}else if(fail)fail({message:j.error})}).catch(function(e){if(fail)fail(e)})}
-function mkRun(){var s=null,f=null,p=new Proxy({},{get:function(_,k){
-  if(k==='withSuccessHandler')return function(h){s=h;return p};
-  if(k==='withFailureHandler')return function(h){f=h;return p};
-  return function(){api(k,[].slice.call(arguments),s,f)}}});return p}
-var google={script:{}};Object.defineProperty(google.script,'run',{get:mkRun});
-function qp(k){var m=new RegExp('[?&]'+k+'=([A-Za-z0-9]{1,64})(&|$)').exec(location.search);return m?m[1]:''}
-</script>
-<script>
-var seen=null, ctx=null, voiceOn=false, q=[], busy=false;
-function $(i){return document.getElementById(i)}
+var seen=null,ctx=null,voiceOn=false,q=[],busy=false;
 function start(){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
   voiceOn=true;$('start').style.display='none';
-  if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}}
+  try{var a=new Audio();a.muted=true;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+  if(window.speechSynthesis){try{speechSynthesis.getVoices()}catch(e){}}
   try{document.documentElement.requestFullscreen()}catch(e){}}
 function chime(done){if(!ctx){setTimeout(done,100);return}
   [[659,0],[523,.35],[784,.7]].forEach(function(n){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=n[0];o.type='sine';
     g.gain.setValueAtTime(.0001,ctx.currentTime+n[1]);g.gain.exponentialRampToValueAtTime(.5,ctx.currentTime+n[1]+.03);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+n[1]+.6);
     o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+n[1]);o.stop(ctx.currentTime+n[1]+.65)});
-  setTimeout(done,1400)}
-function say(text,lang,done){var fin=false,end=function(){if(!fin){fin=true;done()}};
-  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){end();return}
-  try{var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,7000)}catch(e){end()}}
-function next(){if(busy||!q.length)return;busy=true;var no=q.shift();
-  $('now').textContent=no;$('now').classList.remove('flash');void $('now').offsetWidth;$('now').classList.add('flash');
-  if(!voiceOn){setTimeout(function(){busy=false;next()},5000);return}
-  chime(function(){say('ขอเชิญหมายเลข '+no+' ครับ','th-TH',function(){say('Queue number '+no+', please.','en-US',function(){busy=false;next()})})})}
+  setTimeout(done,1500)}
+/* voice: online audio first (works without an installed Thai voice), then the browser's own voice */
+function playUrl(u,done){var a=new Audio(),fin=false,end=function(ok){if(!fin){fin=true;done(ok)}};
+  a.onended=function(){end(true)};a.onerror=function(){end(false)};a.src=u;var p=a.play();if(p&&p.catch)p.catch(function(){end(false)});setTimeout(function(){end(a.currentTime>0)},10000)}
+function hasVoice(l){try{return speechSynthesis.getVoices().some(function(v){return v.lang&&v.lang.toLowerCase().indexOf(l)===0})}catch(e){return false}}
+function sayLocal(text,l,done){var fin=false,end=function(){if(!fin){fin=true;done()}};
+  if(!window.speechSynthesis||!hasVoice(l)){end();return}
+  try{var u=new SpeechSynthesisUtterance(text);u.lang=l==='th'?'th-TH':'en-US';u.rate=.9;u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,8000)}catch(e){end()}}
+function speak(text,l,done){playUrl('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+l+'&q='+encodeURIComponent(text),function(ok){if(ok)done();else sayLocal(text,l,done)})}
+function phrase(no,l){return l==='en'?'Queue number '+no+'. Please come to the entrance.':'ขอเชิญหมายเลข '+no+' ที่หน้าร้านครับ'}
+function next(){if(busy||!q.length)return;busy=true;var c=q.shift(),p=$('nowp');
+  $('now').textContent=c.no;p.classList.remove('live');void p.offsetWidth;p.classList.add('live');
+  var fin=function(){busy=false;next()};
+  if(!voiceOn){setTimeout(fin,6000);return}
+  var t=phrase(c.no,c.lang);chime(function(){speak(t,c.lang,function(){setTimeout(function(){speak(t,c.lang,fin)},500)})})}
 function render(s){
   var first=seen===null;if(first)seen={};
-  s.calling.slice().reverse().forEach(function(c){if(!seen[c.key]){seen[c.key]=1;if(!first)q.push(c.no)}});
-  if(!busy&&!q.length)$('now').textContent=s.calling.length?s.calling[0].no:'-';
-  $('called').innerHTML=s.calling.map(function(c){return '<span class="chip c">'+c.no+'</span>'}).join('');
-  $('wait').innerHTML=s.waiting.slice(0,18).map(function(n){return '<span class="chip">'+n+'</span>'}).join('');
-  $('cnt').textContent='รอทั้งหมด '+s.waiting.length+' คิว · '+s.waiting.length+' waiting';
+  s.calling.slice().reverse().forEach(function(c){if(!seen[c.key]){seen[c.key]=1;if(!first)q.push({no:c.no,lang:c.lang==='en'?'en':'th'})}});
+  if(!busy&&!q.length)$('now').textContent=s.calling.length?s.calling[0].no:'–';
+  $('called').innerHTML=s.calling.slice(0,4).map(function(c){return '<span class="chip">'+c.no+'</span>'}).join('')||'<span class="t">–</span>';
+  var w=s.waiting.map(function(x){return typeof x==='object'?x:{no:x,pax:''}});
+  $('wait').innerHTML=w.length?w.slice(0,8).map(function(x,i){return '<div class="row'+(i?'':' first')+'"><b>'+x.no+'</b><small>'+(x.pax?x.pax+' ท่าน':'&nbsp;')+'</small></div>'}).join(''):'<div class="empty">ยังไม่มีคิวรอ · No one waiting</div>';
+  $('cnt').textContent='รอ '+w.length+' คิว · '+w.length+' waiting';
   next()}
-function poll(){google.script.run.withSuccessHandler(render).withFailureHandler(function(){}).publicState()}
-poll();setInterval(poll,4000);$('sb').focus();
+function poll(){api('publicState',[],render,function(){})}
+function tick(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  try{$('date').textContent=d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'})}catch(e){}}
+loadPhotos(function(p){if(!p.length)return;var box=$('photo');box.innerHTML=p.map(function(u,i){return '<img src="'+u+'" class="'+(i?'':'on')+'">'}).join('');
+  var ims=box.querySelectorAll('img'),k=0;if(ims.length>1)setInterval(function(){ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on')},7000)});
+try{new QRCode($('qr'),{text:location.href.replace(/tv\.html.*$/,''),width:Math.round(innerHeight*.11),height:Math.round(innerHeight*.11),correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').style.display='none'}
+tick();setInterval(tick,10000);poll();setInterval(poll,4000);$('sb').focus();
 </script></body></html>

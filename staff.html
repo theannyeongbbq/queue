@@ -1,60 +1,58 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Annyeong BBQ - Queue</title>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Annyeong Queue · Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Sarabun',sans-serif;background:#f4f1ee;color:#222}
-.wrap{max-width:720px;margin:0 auto;padding:14px}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.top h1{font-size:18px;margin:0;flex:1}
-button{border:0;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:700;color:#fff;background:#555}
-.call{background:#ff7a1a}.ok{background:#12893d}.no{background:#b23b3b}.gray{background:#888}
-.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.card.c{background:#e5f7ea;border:2px solid #12893d}
-.n{font-size:34px;font-weight:800;min-width:64px;text-align:center}
-.info{flex:1;min-width:0}.info b{font-size:16px}.info small{display:block;color:#666}
+:root{--fire:#ff6a1a;--green:#12893d;--red:#c0392b;--ink:#231a13;--mute:#7b6f64;--line:#e7dfd6}
+*{box-sizing:border-box}body{margin:0;font-family:'Prompt',system-ui,sans-serif;background:#f5f1ec;color:var(--ink)}
+.bar{background:#14100d;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.bar img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#000}.bar h1{font-size:16px;margin:0;flex:1;line-height:1.2}.bar h1 small{display:block;font-weight:400;color:#f2b24a;font-size:12px}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+button{border:0;border-radius:12px;padding:12px 14px;font:600 15px 'Prompt',sans-serif;color:#fff;background:#555}
+.call{background:var(--fire)}.ok{background:var(--green)}.no{background:var(--red)}.gray{background:#8a8078}.tog{font-size:13px;padding:9px 12px}
+.sum{display:flex;gap:10px;margin-bottom:12px}.sum div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.sum b{display:block;font-size:26px;font-weight:800}.sum small{color:var(--mute);font-size:12px}
+.add{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.add input{flex:1;min-width:96px;padding:11px;border:1px solid var(--line);border-radius:10px;font:500 15px 'Prompt',sans-serif}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.card.c{background:#e9f8ee;border:2px solid var(--green)}
+.n{font-size:38px;font-weight:800;min-width:70px;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
+.info{flex:1;min-width:0}.info b{font-size:16px}.info small{display:block;color:var(--mute);font-size:13px}.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:#efe7dd;color:#6b5a4a;margin-left:6px}
 .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.add{background:#fff;border-radius:14px;padding:12px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
-.add input{flex:1;min-width:90px;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px}
-#pinbox{max-width:300px;margin:80px auto;text-align:center}#pinbox input{font-size:26px;text-align:center;padding:12px;width:100%;margin:12px 0;border-radius:10px;border:1px solid #bbb}
-.hide{display:none}.empty{text-align:center;color:#888;padding:30px}
-</style></head><body><div class="wrap">
-<div id="pinbox"><h2>Staff PIN</h2><input id="pin" type="password" inputmode="numeric" maxlength="8"><button class="call" style="width:100%" onclick="login()">เข้าสู่ระบบ</button><div id="perr" style="color:#b23b3b;margin-top:8px"></div></div>
+#pinbox{max-width:320px;margin:70px auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+#pinbox input{font:600 28px 'Prompt',sans-serif;text-align:center;padding:12px;width:100%;margin:14px 0;border-radius:12px;border:1px solid var(--line);letter-spacing:.3em}
+.hide{display:none!important}.empty{text-align:center;color:var(--mute);padding:36px}
+@media(max-width:560px){.card{flex-wrap:wrap}.btns{width:100%;justify-content:stretch}.btns button{flex:1}}
+</style></head><body>
+<div class="bar"><img src="logo.png" alt="" onerror="this.style.display='none'"><h1>คิว สาขาต้นสัก<small>THE ANNYEONG BBQ · STAFF</small></h1><button id="open" class="tog hide" onclick="toggle()"></button></div>
+<div class="wrap">
+<div id="pinbox"><b>Staff PIN</b><input id="pin" type="password" inputmode="numeric" maxlength="8"><button class="call" style="width:100%" onclick="login()">เข้าสู่ระบบ</button><div id="perr" style="color:var(--red);margin-top:10px;min-height:20px"></div></div>
 <div id="main" class="hide">
- <div class="top"><h1>คิว ต้นสัก <span id="sum" style="font-weight:400;color:#666"></span></h1><button id="open" onclick="toggle()"></button></div>
- <div class="add"><input id="an" placeholder="ชื่อ (Walk-in)"><input id="ap" placeholder="เบอร์โทร" type="tel"><input id="ax" placeholder="คน" type="number" min="1" style="max-width:70px"><button class="ok" onclick="add()">+ เพิ่มคิว</button></div>
+ <div class="sum"><div><b id="s_w">0</b><small>รอคิว</small></div><div><b id="s_c">0</b><small>เรียกแล้ว</small></div><div><b id="s_d">0</b><small>เสร็จ/ยกเลิก</small></div></div>
+ <div class="add"><input id="an" placeholder="ชื่อ (Walk-in)"><input id="ap" placeholder="เบอร์โทร (ถ้ามี)" type="tel"><input id="ax" placeholder="คน" type="number" min="1" style="max-width:74px"><button class="ok" onclick="add()">+ เพิ่มคิว</button></div>
  <div id="list"></div>
 </div></div>
+<script src="api.js"></script>
 <script>
-var API_URL='https://script.google.com/macros/s/AKfycbzE0al95gG0t1Ch-8kBIAQEI36swyxsuioMnNm7-Xm04vVuWbHGpNdD9l9Qvo2XHq2n/exec';
-function api(fn,args,ok,fail){fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args||[]})})
-  .then(function(r){return r.json()}).then(function(j){if(j.ok){if(ok)ok(j.data)}else if(fail)fail({message:j.error})}).catch(function(e){if(fail)fail(e)})}
-function mkRun(){var s=null,f=null,p=new Proxy({},{get:function(_,k){
-  if(k==='withSuccessHandler')return function(h){s=h;return p};
-  if(k==='withFailureHandler')return function(h){f=h;return p};
-  return function(){api(k,[].slice.call(arguments),s,f)}}});return p}
-var google={script:{}};Object.defineProperty(google.script,'run',{get:mkRun});
-function qp(k){var m=new RegExp('[?&]'+k+'=([A-Za-z0-9]{1,64})(&|$)').exec(location.search);return m?m[1]:''}
-</script>
-<script>
-var PIN='', D=null;
-function $(i){return document.getElementById(i)}
+var PIN='',D=null;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
-function run(){return google.script.run.withSuccessHandler(render).withFailureHandler(fail)}
-function fail(e){if(String(e&&e.message).indexOf('PIN')>=0){PIN='';try{sessionStorage.removeItem('pin')}catch(x){}$('main').classList.add('hide');$('pinbox').classList.remove('hide');$('perr').textContent='PIN ไม่ถูกต้อง'}}
-function login(){PIN=$('pin').value;run().staffData(PIN)}
+function fail(e){if(String(e&&e.message).indexOf('PIN')>=0){PIN='';try{sessionStorage.removeItem('pin')}catch(x){}$('main').classList.add('hide');$('open').classList.add('hide');$('pinbox').classList.remove('hide');$('perr').textContent='PIN ไม่ถูกต้อง'}}
+function call(fn,args){api(fn,args,render,fail)}
+function login(){PIN=$('pin').value;$('perr').textContent='';call('staffData',[PIN])}
 function render(d){D=d;try{sessionStorage.setItem('pin',PIN)}catch(x){}
-  $('pinbox').classList.add('hide');$('main').classList.remove('hide');
-  $('open').textContent=d.open?'เปิดรับคิวอยู่ (กดเพื่อปิด)':'ปิดรับคิว (กดเพื่อเปิด)';$('open').className=d.open?'ok':'no';
-  $('sum').textContent='· รอ '+d.active.length+' · เสร็จ '+d.done;
+  $('pinbox').classList.add('hide');$('main').classList.remove('hide');$('open').classList.remove('hide');
+  $('open').textContent=d.open?'เปิดรับคิว ●':'ปิดรับคิว ○';$('open').className='tog '+(d.open?'ok':'no');
+  var w=d.active.filter(function(r){return r.status==='waiting'}).length;$('s_w').textContent=w;$('s_c').textContent=d.active.length-w;$('s_d').textContent=d.done;
   $('list').innerHTML=d.active.length?d.active.map(function(r){var c=r.status==='called',m=Math.round((d.now-r.t)/60000);
-    return '<div class="card '+(c?'c':'')+'"><div class="n">'+r.no+'</div><div class="info"><b>'+esc(r.name)+' · '+r.pax+' คน</b><small>'+esc(r.phone)+(r.line?' · LINE':'')+' · รอ '+m+' นาที</small></div><div class="btns">'+
+    return '<div class="card '+(c?'c':'')+'"><div class="n">'+r.no+'</div><div class="info"><b>'+esc(r.name)+' · '+r.pax+' คน</b><span class="tag">'+(r.callLang==='en'?'EN':'TH')+'</span>'+(r.line?'<span class="tag">LINE</span>':'')+'<small>'+esc(r.phone)+' · รอ '+m+' นาที</small></div><div class="btns">'+
       '<button class="call" onclick="act(\''+r.id+'\',\'call\')">'+(c?'เรียกซ้ำ':'เรียกคิว')+'</button>'+
       '<button class="ok" onclick="act(\''+r.id+'\',\'seated\')">เข้าโต๊ะ</button>'+
       '<button class="gray" onclick="act(\''+r.id+'\',\'noshow\')">ไม่มา</button>'+
       '<button class="no" onclick="act(\''+r.id+'\',\'cancelled\')">ยกเลิก</button></div></div>'}).join(''):'<div class="empty">ยังไม่มีคิว</div>'}
-function act(id,a){if((a==='cancelled'||a==='noshow')&&!confirm('ยืนยัน?'))return;run().staffAct(PIN,id,a)}
-function toggle(){run().staffOpen(PIN,!D.open)}
-function add(){google.script.run.withSuccessHandler(function(r){if(r.res.error){alert('กรอกชื่อและจำนวนคน');return}$('an').value=$('ap').value=$('ax').value='';render(r.data)}).withFailureHandler(fail)
-  .staffAdd(PIN,{name:$('an').value,phone:$('ap').value,pax:$('ax').value})}
+function act(id,a){if((a==='cancelled'||a==='noshow')&&!confirm('ยืนยัน?'))return;call('staffAct',[PIN,id,a])}
+function toggle(){call('staffOpen',[PIN,!D.open])}
+function add(){api('staffAdd',[PIN,{name:$('an').value,phone:$('ap').value,pax:$('ax').value}],function(r){if(r.res.error){$('an').focus();return}$('an').value=$('ap').value=$('ax').value='';render(r.data)},fail)}
+$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
 try{PIN=sessionStorage.getItem('pin')||''}catch(x){}
-if(PIN)run().staffData(PIN);
-setInterval(function(){if(PIN&&!$('main').classList.contains('hide'))run().staffData(PIN)},5000);
+if(PIN)call('staffData',[PIN]);
+setInterval(function(){if(PIN&&!$('main').classList.contains('hide'))call('staffData',[PIN])},5000);
 </script></body></html>

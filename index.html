@@ -1,97 +1,98 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Annyeong BBQ - Queue</title>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14100d"><title>The Annyeong BBQ · คิวออนไลน์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Sarabun',sans-serif;background:#1a1410;color:#fff}
-.wrap{max-width:440px;margin:0 auto;padding:20px}
-h1{font-size:20px;margin:6px 0 2px;color:#ffb347}.sub{opacity:.7;font-size:13px;margin-bottom:16px}
-.card{background:#2a211a;border-radius:16px;padding:18px;margin-bottom:14px}
-label{display:block;font-size:13px;opacity:.8;margin:12px 0 4px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #57483a;background:#120d0a;color:#fff;font-size:17px}
-button{width:100%;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:700;background:#ff7a1a;color:#fff;margin-top:16px}
-button.ghost{background:transparent;border:1px solid #6b5a4a;color:#ccc;font-weight:400;font-size:14px}
-.lang{float:right;width:auto;margin:0;padding:6px 12px;font-size:13px;background:#3a2e24}
-.pax{display:flex;gap:10px;align-items:center}.pax button{width:54px;margin:0;font-size:22px;padding:10px}.pax span{flex:1;text-align:center;font-size:26px;font-weight:700}
-.big{font-size:96px;font-weight:800;text-align:center;line-height:1;color:#ffb347;margin:8px 0}
-.center{text-align:center}.row{display:flex;justify-content:space-around;margin-top:14px}
-.row b{display:block;font-size:26px}.row small{opacity:.7}
-.called{background:#0d6b2f;animation:bl 1s infinite alternate}@keyframes bl{to{background:#11a246}}
-.err{color:#ff8a80;font-size:14px;margin-top:10px;min-height:18px}.hide{display:none}
-</style></head><body><div class="wrap">
-<button class="lang" id="lg" onclick="setLang(L==='th'?'en':'th')">EN</button>
-<h1>THE ANNYEONG BBQ</h1><div class="sub" data-t="sub"></div>
-
+:root{--bg:#14100d;--card:#211a15;--line:#3a2f26;--gold:#f2b24a;--fire:#ff6a1a;--txt:#f6efe7;--mute:#a8998b}
+*{box-sizing:border-box}body{margin:0;font-family:'Prompt',system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+.hero{position:relative;height:210px;background:linear-gradient(160deg,#3b1d0c,#14100d 70%);background-size:cover;background-position:center;display:flex;align-items:flex-end}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,13,.25),rgba(20,16,13,.55) 55%,var(--bg))}
+.brand{position:relative;z-index:1;padding:0 22px 16px;display:flex;align-items:center;gap:14px;width:100%}
+.brand img{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.85);object-fit:cover;background:#000}
+.brand h1{margin:0;font-size:21px;font-weight:800;letter-spacing:.04em;line-height:1.15}.brand small{display:block;color:var(--gold);font-weight:500;font-size:13px;letter-spacing:.02em}
+.seg{position:absolute;z-index:2;top:14px;right:14px;display:flex;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px;backdrop-filter:blur(6px)}
+.seg button{border:0;background:transparent;color:#fff;font:600 13px 'Prompt',sans-serif;padding:6px 14px;border-radius:999px}.seg button.on{background:var(--gold);color:#201405}
+.wrap{max-width:460px;margin:0 auto;padding:6px 18px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:18px}.card p.s{margin:0 0 6px;color:var(--mute);font-size:13px}
+label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#120e0b;color:var(--txt);font:500 17px 'Prompt',sans-serif;outline:none}input:focus{border-color:var(--gold)}
+.pax{display:flex;align-items:center;gap:12px}.pax button{width:56px;height:52px;border-radius:12px;border:1px solid var(--line);background:#120e0b;color:var(--gold);font-size:26px}.pax span{flex:1;text-align:center;font-size:30px;font-weight:800}
+.go{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;font:800 18px 'Prompt',sans-serif;color:#fff;background:linear-gradient(135deg,var(--fire),#e0421a);box-shadow:0 8px 24px rgba(255,106,26,.28)}.go:disabled{opacity:.55}
+.ghost{width:100%;padding:13px;border-radius:12px;background:transparent;border:1px solid var(--line);color:var(--mute);font:500 14px 'Prompt',sans-serif;margin-top:4px}
+.err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:10px}.hide{display:none!important}.center{text-align:center}
+.ticket{padding:0;overflow:hidden;text-align:center}.ticket .top{padding:22px 20px 16px}.lab{color:var(--mute);font-size:14px;letter-spacing:.06em}
+.num{font-size:112px;font-weight:800;line-height:1;color:var(--gold);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.msg{font-size:16px;font-weight:500}.cut{border-top:2px dashed var(--line);position:relative}
+.cut:before,.cut:after{content:'';position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg)}.cut:before{left:-12px}.cut:after{right:-12px}
+.stats{display:flex}.stats div{flex:1;padding:16px 8px}.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font-size:30px;font-weight:800}.stats small{color:var(--mute);font-size:12px}
+.called{background:linear-gradient(160deg,#0f7a37,#0a4f24);border-color:#19a04c;animation:pulse 1.1s infinite alternate}.called .num{color:#fff}.called .lab{color:#c9f3d7}
+@keyframes pulse{to{box-shadow:0 0 0 6px rgba(25,160,76,.25)}}
+.note{color:var(--mute);font-size:12.5px;text-align:center;line-height:1.6;margin:10px 6px}
+</style></head><body>
+<div class="hero" id="hero">
+  <div class="seg"><button id="l_th" onclick="setLang('th')">ไทย</button><button id="l_en" onclick="setLang('en')">EN</button></div>
+  <div class="brand"><img id="logo" src="logo.png" alt="" onerror="this.style.display='none'"><div><h1>THE ANNYEONG BBQ</h1><small data-t="sub"></small></div></div>
+</div>
+<div class="wrap">
 <div id="form" class="card hide">
+  <h2 data-t="title"></h2><p class="s" data-t="desc"></p>
   <label data-t="name"></label><input id="name" maxlength="40" autocomplete="name">
-  <label data-t="phone"></label><input id="phone" type="tel" maxlength="15" autocomplete="tel">
+  <label data-t="phone"></label><input id="phone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel">
   <label data-t="pax"></label>
-  <div class="pax"><button onclick="pax(-1)">−</button><span id="pax">2</span><button onclick="pax(1)">+</button></div>
+  <div class="pax"><button onclick="pax(-1)" aria-label="-">−</button><span id="pax">2</span><button onclick="pax(1)" aria-label="+">+</button></div>
   <div class="err" id="err"></div>
-  <button id="go" onclick="join()" data-t="join"></button>
+  <button class="go" id="go" onclick="join()" data-t="join"></button>
 </div>
-
-<div id="closed" class="card center hide" data-t="closed"></div>
-
+<div id="closed" class="card center hide"><h2 data-t="closed"></h2><p class="s" data-t="closed2"></p></div>
+<div id="load" class="note" data-t="loading"></div>
 <div id="ticket" class="hide">
-  <div class="card center" id="tcard">
-    <div data-t="yourq"></div><div class="big" id="no">-</div><div id="msg"></div>
-    <div class="row" id="stats"><div><b id="ahead">-</b><small data-t="ahead"></small></div><div><b id="nowc">-</b><small data-t="nowc"></small></div></div>
+  <div class="card ticket" id="tcard">
+    <div class="top"><div class="lab" data-t="yourq"></div><div class="num" id="no">-</div><div class="msg" id="msg"></div></div>
+    <div id="stats"><div class="cut"></div><div class="stats"><div><b id="ahead">-</b><small data-t="ahead"></small></div><div><b id="nowc">-</b><small data-t="nowc"></small></div><div><b id="mypax">-</b><small data-t="guests"></small></div></div></div>
   </div>
+  <p class="note" id="keep" data-t="keep"></p>
   <button class="ghost" id="cx" onclick="cancel()" data-t="cancel"></button>
-  <button class="ghost hide" id="again" onclick="reset()" data-t="again"></button>
+  <button class="go hide" id="again" onclick="reset()" data-t="again"></button>
 </div>
 </div>
+<script src="api.js"></script>
 <script>
-var API_URL='https://script.google.com/macros/s/AKfycbzE0al95gG0t1Ch-8kBIAQEI36swyxsuioMnNm7-Xm04vVuWbHGpNdD9l9Qvo2XHq2n/exec';
-function api(fn,args,ok,fail){fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args||[]})})
-  .then(function(r){return r.json()}).then(function(j){if(j.ok){if(ok)ok(j.data)}else if(fail)fail({message:j.error})}).catch(function(e){if(fail)fail(e)})}
-function mkRun(){var s=null,f=null,p=new Proxy({},{get:function(_,k){
-  if(k==='withSuccessHandler')return function(h){s=h;return p};
-  if(k==='withFailureHandler')return function(h){f=h;return p};
-  return function(){api(k,[].slice.call(arguments),s,f)}}});return p}
-var google={script:{}};Object.defineProperty(google.script,'run',{get:mkRun});
-function qp(k){var m=new RegExp('[?&]'+k+'=([A-Za-z0-9]{1,64})(&|$)').exec(location.search);return m?m[1]:''}
-</script>
-<script>
-var UID = qp('uid'), TOKEN = qp('t'), L = 'th', P = 2, last = null;
-var T = {
- th:{sub:'สาขาต้นสัก · คิวออนไลน์',name:'ชื่อ',phone:'เบอร์โทร',pax:'จำนวนคน',join:'รับคิว',closed:'ขณะนี้ปิดรับคิวแล้วครับ',yourq:'หมายเลขคิวของคุณ',ahead:'คิวก่อนหน้า',nowc:'กำลังเรียก',cancel:'ยกเลิกคิว',again:'รับคิวใหม่',
+var UID=qp('uid'),TOKEN=qp('t'),L='th',P=2,last=null;
+var T={
+ th:{sub:'สาขาต้นสัก · คิวออนไลน์',title:'รับคิวออนไลน์',desc:'กรอกข้อมูลเพื่อรับหมายเลขคิว ไม่ต้องยืนรอหน้าร้าน',name:'ชื่อ',phone:'เบอร์โทรศัพท์',pax:'จำนวนลูกค้า',join:'รับคิว',closed:'ขณะนี้ปิดรับคิวแล้วครับ',closed2:'กรุณาติดต่อพนักงานหน้าร้าน',loading:'กำลังโหลด…',
+  yourq:'หมายเลขคิวของคุณ',ahead:'คิวก่อนหน้า',nowc:'กำลังเรียก',guests:'ท่าน',cancel:'ยกเลิกคิว',again:'รับคิวใหม่',keep:'เปิดหน้านี้ค้างไว้ หน้าจอจะแจ้งเตือนเมื่อถึงคิวของคุณ',
   inv:'กรุณากรอกชื่อและเบอร์โทรให้ถูกต้อง',fail:'เกิดข้อผิดพลาด กรุณาลองใหม่',conf:'ยืนยันยกเลิกคิว?',
   s_waiting:'กรุณารอสักครู่ครับ',s_called:'ถึงคิวของคุณแล้ว! เชิญที่หน้าร้านครับ',s_seated:'ขอให้อร่อยกับมื้อนี้ครับ',s_cancelled:'ยกเลิกคิวแล้ว',s_noshow:'คิวนี้ถูกข้ามแล้ว กรุณาติดต่อพนักงาน',s_none:'ไม่พบคิวของวันนี้'},
- en:{sub:'Tonsak branch · Online queue',name:'Name',phone:'Phone number',pax:'Number of guests',join:'Get queue number',closed:'The queue is closed right now.',yourq:'Your queue number',ahead:'queues ahead',nowc:'now calling',cancel:'Cancel my queue',again:'Get a new queue',
+ en:{sub:'Tonsak branch · Online queue',title:'Join the queue',desc:'Get your queue number here. No need to stand in line.',name:'Name',phone:'Phone number',pax:'Number of guests',join:'Get queue number',closed:'The queue is closed right now.',closed2:'Please ask our staff at the entrance.',loading:'Loading…',
+  yourq:'Your queue number',ahead:'queues ahead',nowc:'now calling',guests:'guests',cancel:'Cancel my queue',again:'Get a new queue',keep:'Keep this page open. It will alert you when it is your turn.',
   inv:'Please enter a valid name and phone number.',fail:'Something went wrong. Please try again.',conf:'Cancel your queue?',
-  s_waiting:'Please wait a moment.',s_called:'It\'s your turn! Please come to the front.',s_seated:'Enjoy your meal!',s_cancelled:'Queue cancelled.',s_noshow:'This queue was skipped. Please see our staff.',s_none:'No queue found for today.'}
+  s_waiting:'Please wait a moment.',s_called:'It\'s your turn! Please come to the entrance.',s_seated:'Enjoy your meal!',s_cancelled:'Queue cancelled.',s_noshow:'This queue was skipped. Please see our staff.',s_none:'No queue found for today.'}
 };
-function $(i){return document.getElementById(i)}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
-function setLang(l){L=l;store('lang',l);$('lg').textContent=l==='th'?'EN':'ไทย';
+function setLang(l){L=l;store('lang',l);document.documentElement.lang=l;$('l_th').className=l==='th'?'on':'';$('l_en').className=l==='en'?'on':'';
   [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T[L][e.getAttribute('data-t')]});if(last)show(last)}
 function pax(d){P=Math.max(1,Math.min(30,P+d));$('pax').textContent=P}
-function view(v){['form','closed','ticket'].forEach(function(i){$(i).classList.toggle('hide',i!==v)})}
-function join(){
-  $('err').textContent='';$('go').disabled=true;
-  google.script.run.withSuccessHandler(function(r){$('go').disabled=false;
-    if(r.error){ if(r.error==='CLOSED')view('closed'); else $('err').textContent=T[L].inv; return }
-    TOKEN=r.token;store('qtoken',TOKEN);poll();
-  }).withFailureHandler(function(){$('go').disabled=false;$('err').textContent=T[L].fail})
-   .register({name:$('name').value,phone:$('phone').value,pax:P,lang:L,uid:UID});
-}
-function show(m){last=m;view('ticket');
+function view(v){$('load').classList.add('hide');['form','closed','ticket'].forEach(function(i){$(i).classList.toggle('hide',i!==v)})}
+function join(){$('err').textContent='';$('go').disabled=true;
+  api('register',[{name:$('name').value,phone:$('phone').value,pax:P,lang:L,uid:UID}],function(r){$('go').disabled=false;
+    if(r.error){if(r.error==='CLOSED')view('closed');else $('err').textContent=T[L].inv;return}
+    TOKEN=r.token;store('qtoken',TOKEN);poll()},function(){$('go').disabled=false;$('err').textContent=T[L].fail})}
+function show(m){var was=last&&last.status;last=m;view('ticket');
   var act=m.status==='waiting'||m.status==='called';
-  $('no').textContent=m.no||'-';$('msg').textContent=T[L]['s_'+m.status]||'';
+  $('no').textContent=m.no||'-';$('msg').textContent=T[L]['s_'+m.status]||'';$('mypax').textContent=m.pax||'-';
   $('tcard').classList.toggle('called',m.status==='called');
-  $('stats').classList.toggle('hide',m.status!=='waiting');$('ahead').textContent=m.ahead;
+  $('stats').classList.toggle('hide',m.status!=='waiting');$('keep').classList.toggle('hide',m.status!=='waiting');$('ahead').textContent=m.ahead;
   $('cx').classList.toggle('hide',!act);$('again').classList.toggle('hide',act);
-  if(m.status==='called'&&navigator.vibrate)navigator.vibrate([300,150,300]);
-}
+  if(m.status==='called'&&was!=='called'&&navigator.vibrate)navigator.vibrate([400,150,400,150,400])}
 function poll(){
-  if(!TOKEN){google.script.run.withSuccessHandler(function(s){view(s.open?'form':'closed')}).publicState();return}
-  google.script.run.withSuccessHandler(function(m){
-    if(m.status==='none'){reset();return} show(m);
-  }).mine(TOKEN);
-  google.script.run.withSuccessHandler(function(s){$('nowc').textContent=s.calling.length?s.calling[0].no:'-'}).publicState();
-}
-function cancel(){if(!confirm(T[L].conf))return;google.script.run.withSuccessHandler(show).cancelMine(TOKEN)}
-function reset(){TOKEN='';last=null;store('qtoken',null);poll()}
+  if(!TOKEN){api('publicState',[],function(s){view(s.open?'form':'closed')},function(){setTimeout(poll,4000)});return}
+  api('mine',[TOKEN],function(m){if(m.status==='none'){reset();return}show(m)});
+  api('publicState',[],function(s){$('nowc').textContent=s.calling.length?s.calling[0].no:'-'})}
+function cancel(){if(!confirm(T[L].conf))return;api('cancelMine',[TOKEN],show)}
+function reset(){TOKEN='';last=null;store('qtoken',null);$('ticket').classList.add('hide');$('load').classList.remove('hide');poll()}
 if(!TOKEN)TOKEN=store('qtoken')||'';
-setLang(store('lang')||'th');poll();setInterval(function(){if(TOKEN)poll()},8000);
+setLang(store('lang')||((navigator.language||'th').slice(0,2)==='th'?'th':'en'));
+loadPhotos(function(p){if(p.length)$('hero').style.backgroundImage='url('+p[0]+')'});
+poll();setInterval(function(){if(TOKEN)poll()},8000);
 </script></body></html>
