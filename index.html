@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Annyeong BBQ - Queue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Sarabun',sans-serif;background:#1a1410;color:#fff}
+.wrap{max-width:440px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:6px 0 2px;color:#ffb347}.sub{opacity:.7;font-size:13px;margin-bottom:16px}
+.card{background:#2a211a;border-radius:16px;padding:18px;margin-bottom:14px}
+label{display:block;font-size:13px;opacity:.8;margin:12px 0 4px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #57483a;background:#120d0a;color:#fff;font-size:17px}
+button{width:100%;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:700;background:#ff7a1a;color:#fff;margin-top:16px}
+button.ghost{background:transparent;border:1px solid #6b5a4a;color:#ccc;font-weight:400;font-size:14px}
+.lang{float:right;width:auto;margin:0;padding:6px 12px;font-size:13px;background:#3a2e24}
+.pax{display:flex;gap:10px;align-items:center}.pax button{width:54px;margin:0;font-size:22px;padding:10px}.pax span{flex:1;text-align:center;font-size:26px;font-weight:700}
+.big{font-size:96px;font-weight:800;text-align:center;line-height:1;color:#ffb347;margin:8px 0}
+.center{text-align:center}.row{display:flex;justify-content:space-around;margin-top:14px}
+.row b{display:block;font-size:26px}.row small{opacity:.7}
+.called{background:#0d6b2f;animation:bl 1s infinite alternate}@keyframes bl{to{background:#11a246}}
+.err{color:#ff8a80;font-size:14px;margin-top:10px;min-height:18px}.hide{display:none}
+</style></head><body><div class="wrap">
+<button class="lang" id="lg" onclick="setLang(L==='th'?'en':'th')">EN</button>
+<h1>THE ANNYEONG BBQ</h1><div class="sub" data-t="sub"></div>
+
+<div id="form" class="card hide">
+  <label data-t="name"></label><input id="name" maxlength="40" autocomplete="name">
+  <label data-t="phone"></label><input id="phone" type="tel" maxlength="15" autocomplete="tel">
+  <label data-t="pax"></label>
+  <div class="pax"><button onclick="pax(-1)">−</button><span id="pax">2</span><button onclick="pax(1)">+</button></div>
+  <div class="err" id="err"></div>
+  <button id="go" onclick="join()" data-t="join"></button>
+</div>
+
+<div id="closed" class="card center hide" data-t="closed"></div>
+
+<div id="ticket" class="hide">
+  <div class="card center" id="tcard">
+    <div data-t="yourq"></div><div class="big" id="no">-</div><div id="msg"></div>
+    <div class="row" id="stats"><div><b id="ahead">-</b><small data-t="ahead"></small></div><div><b id="nowc">-</b><small data-t="nowc"></small></div></div>
+  </div>
+  <button class="ghost" id="cx" onclick="cancel()" data-t="cancel"></button>
+  <button class="ghost hide" id="again" onclick="reset()" data-t="again"></button>
+</div>
+</div>
+<script>
+var API_URL='https://script.google.com/macros/s/AKfycbzE0al95gG0t1Ch-8kBIAQEI36swyxsuioMnNm7-Xm04vVuWbHGpNdD9l9Qvo2XHq2n/exec';
+function api(fn,args,ok,fail){fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args||[]})})
+  .then(function(r){return r.json()}).then(function(j){if(j.ok){if(ok)ok(j.data)}else if(fail)fail({message:j.error})}).catch(function(e){if(fail)fail(e)})}
+function mkRun(){var s=null,f=null,p=new Proxy({},{get:function(_,k){
+  if(k==='withSuccessHandler')return function(h){s=h;return p};
+  if(k==='withFailureHandler')return function(h){f=h;return p};
+  return function(){api(k,[].slice.call(arguments),s,f)}}});return p}
+var google={script:{}};Object.defineProperty(google.script,'run',{get:mkRun});
+function qp(k){var m=new RegExp('[?&]'+k+'=([A-Za-z0-9]{1,64})(&|$)').exec(location.search);return m?m[1]:''}
+</script>
+<script>
+var UID = qp('uid'), TOKEN = qp('t'), L = 'th', P = 2, last = null;
+var T = {
+ th:{sub:'สาขาต้นสัก · คิวออนไลน์',name:'ชื่อ',phone:'เบอร์โทร',pax:'จำนวนคน',join:'รับคิว',closed:'ขณะนี้ปิดรับคิวแล้วครับ',yourq:'หมายเลขคิวของคุณ',ahead:'คิวก่อนหน้า',nowc:'กำลังเรียก',cancel:'ยกเลิกคิว',again:'รับคิวใหม่',
+  inv:'กรุณากรอกชื่อและเบอร์โทรให้ถูกต้อง',fail:'เกิดข้อผิดพลาด กรุณาลองใหม่',conf:'ยืนยันยกเลิกคิว?',
+  s_waiting:'กรุณารอสักครู่ครับ',s_called:'ถึงคิวของคุณแล้ว! เชิญที่หน้าร้านครับ',s_seated:'ขอให้อร่อยกับมื้อนี้ครับ',s_cancelled:'ยกเลิกคิวแล้ว',s_noshow:'คิวนี้ถูกข้ามแล้ว กรุณาติดต่อพนักงาน',s_none:'ไม่พบคิวของวันนี้'},
+ en:{sub:'Tonsak branch · Online queue',name:'Name',phone:'Phone number',pax:'Number of guests',join:'Get queue number',closed:'The queue is closed right now.',yourq:'Your queue number',ahead:'queues ahead',nowc:'now calling',cancel:'Cancel my queue',again:'Get a new queue',
+  inv:'Please enter a valid name and phone number.',fail:'Something went wrong. Please try again.',conf:'Cancel your queue?',
+  s_waiting:'Please wait a moment.',s_called:'It\'s your turn! Please come to the front.',s_seated:'Enjoy your meal!',s_cancelled:'Queue cancelled.',s_noshow:'This queue was skipped. Please see our staff.',s_none:'No queue found for today.'}
+};
+function $(i){return document.getElementById(i)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function setLang(l){L=l;store('lang',l);$('lg').textContent=l==='th'?'EN':'ไทย';
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T[L][e.getAttribute('data-t')]});if(last)show(last)}
+function pax(d){P=Math.max(1,Math.min(30,P+d));$('pax').textContent=P}
+function view(v){['form','closed','ticket'].forEach(function(i){$(i).classList.toggle('hide',i!==v)})}
+function join(){
+  $('err').textContent='';$('go').disabled=true;
+  google.script.run.withSuccessHandler(function(r){$('go').disabled=false;
+    if(r.error){ if(r.error==='CLOSED')view('closed'); else $('err').textContent=T[L].inv; return }
+    TOKEN=r.token;store('qtoken',TOKEN);poll();
+  }).withFailureHandler(function(){$('go').disabled=false;$('err').textContent=T[L].fail})
+   .register({name:$('name').value,phone:$('phone').value,pax:P,lang:L,uid:UID});
+}
+function show(m){last=m;view('ticket');
+  var act=m.status==='waiting'||m.status==='called';
+  $('no').textContent=m.no||'-';$('msg').textContent=T[L]['s_'+m.status]||'';
+  $('tcard').classList.toggle('called',m.status==='called');
+  $('stats').classList.toggle('hide',m.status!=='waiting');$('ahead').textContent=m.ahead;
+  $('cx').classList.toggle('hide',!act);$('again').classList.toggle('hide',act);
+  if(m.status==='called'&&navigator.vibrate)navigator.vibrate([300,150,300]);
+}
+function poll(){
+  if(!TOKEN){google.script.run.withSuccessHandler(function(s){view(s.open?'form':'closed')}).publicState();return}
+  google.script.run.withSuccessHandler(function(m){
+    if(m.status==='none'){reset();return} show(m);
+  }).mine(TOKEN);
+  google.script.run.withSuccessHandler(function(s){$('nowc').textContent=s.calling.length?s.calling[0].no:'-'}).publicState();
+}
+function cancel(){if(!confirm(T[L].conf))return;google.script.run.withSuccessHandler(show).cancelMine(TOKEN)}
+function reset(){TOKEN='';last=null;store('qtoken',null);poll()}
+if(!TOKEN)TOKEN=store('qtoken')||'';
+setLang(store('lang')||'th');poll();setInterval(function(){if(TOKEN)poll()},8000);
+</script></body></html>
