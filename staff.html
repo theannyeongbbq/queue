@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Annyeong BBQ - Queue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Sarabun',sans-serif;background:#f4f1ee;color:#222}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.top h1{font-size:18px;margin:0;flex:1}
+button{border:0;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:700;color:#fff;background:#555}
+.call{background:#ff7a1a}.ok{background:#12893d}.no{background:#b23b3b}.gray{background:#888}
+.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card.c{background:#e5f7ea;border:2px solid #12893d}
+.n{font-size:34px;font-weight:800;min-width:64px;text-align:center}
+.info{flex:1;min-width:0}.info b{font-size:16px}.info small{display:block;color:#666}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.add{background:#fff;border-radius:14px;padding:12px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.add input{flex:1;min-width:90px;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+#pinbox{max-width:300px;margin:80px auto;text-align:center}#pinbox input{font-size:26px;text-align:center;padding:12px;width:100%;margin:12px 0;border-radius:10px;border:1px solid #bbb}
+.hide{display:none}.empty{text-align:center;color:#888;padding:30px}
+</style></head><body><div class="wrap">
+<div id="pinbox"><h2>Staff PIN</h2><input id="pin" type="password" inputmode="numeric" maxlength="8"><button class="call" style="width:100%" onclick="login()">เข้าสู่ระบบ</button><div id="perr" style="color:#b23b3b;margin-top:8px"></div></div>
+<div id="main" class="hide">
+ <div class="top"><h1>คิว ต้นสัก <span id="sum" style="font-weight:400;color:#666"></span></h1><button id="open" onclick="toggle()"></button></div>
+ <div class="add"><input id="an" placeholder="ชื่อ (Walk-in)"><input id="ap" placeholder="เบอร์โทร" type="tel"><input id="ax" placeholder="คน" type="number" min="1" style="max-width:70px"><button class="ok" onclick="add()">+ เพิ่มคิว</button></div>
+ <div id="list"></div>
+</div></div>
+<script>
+var API_URL='https://script.google.com/macros/s/AKfycbzE0al95gG0t1Ch-8kBIAQEI36swyxsuioMnNm7-Xm04vVuWbHGpNdD9l9Qvo2XHq2n/exec';
+function api(fn,args,ok,fail){fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args||[]})})
+  .then(function(r){return r.json()}).then(function(j){if(j.ok){if(ok)ok(j.data)}else if(fail)fail({message:j.error})}).catch(function(e){if(fail)fail(e)})}
+function mkRun(){var s=null,f=null,p=new Proxy({},{get:function(_,k){
+  if(k==='withSuccessHandler')return function(h){s=h;return p};
+  if(k==='withFailureHandler')return function(h){f=h;return p};
+  return function(){api(k,[].slice.call(arguments),s,f)}}});return p}
+var google={script:{}};Object.defineProperty(google.script,'run',{get:mkRun});
+function qp(k){var m=new RegExp('[?&]'+k+'=([A-Za-z0-9]{1,64})(&|$)').exec(location.search);return m?m[1]:''}
+</script>
+<script>
+var PIN='', D=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function run(){return google.script.run.withSuccessHandler(render).withFailureHandler(fail)}
+function fail(e){if(String(e&&e.message).indexOf('PIN')>=0){PIN='';try{sessionStorage.removeItem('pin')}catch(x){}$('main').classList.add('hide');$('pinbox').classList.remove('hide');$('perr').textContent='PIN ไม่ถูกต้อง'}}
+function login(){PIN=$('pin').value;run().staffData(PIN)}
+function render(d){D=d;try{sessionStorage.setItem('pin',PIN)}catch(x){}
+  $('pinbox').classList.add('hide');$('main').classList.remove('hide');
+  $('open').textContent=d.open?'เปิดรับคิวอยู่ (กดเพื่อปิด)':'ปิดรับคิว (กดเพื่อเปิด)';$('open').className=d.open?'ok':'no';
+  $('sum').textContent='· รอ '+d.active.length+' · เสร็จ '+d.done;
+  $('list').innerHTML=d.active.length?d.active.map(function(r){var c=r.status==='called',m=Math.round((d.now-r.t)/60000);
+    return '<div class="card '+(c?'c':'')+'"><div class="n">'+r.no+'</div><div class="info"><b>'+esc(r.name)+' · '+r.pax+' คน</b><small>'+esc(r.phone)+(r.line?' · LINE':'')+' · รอ '+m+' นาที</small></div><div class="btns">'+
+      '<button class="call" onclick="act(\''+r.id+'\',\'call\')">'+(c?'เรียกซ้ำ':'เรียกคิว')+'</button>'+
+      '<button class="ok" onclick="act(\''+r.id+'\',\'seated\')">เข้าโต๊ะ</button>'+
+      '<button class="gray" onclick="act(\''+r.id+'\',\'noshow\')">ไม่มา</button>'+
+      '<button class="no" onclick="act(\''+r.id+'\',\'cancelled\')">ยกเลิก</button></div></div>'}).join(''):'<div class="empty">ยังไม่มีคิว</div>'}
+function act(id,a){if((a==='cancelled'||a==='noshow')&&!confirm('ยืนยัน?'))return;run().staffAct(PIN,id,a)}
+function toggle(){run().staffOpen(PIN,!D.open)}
+function add(){google.script.run.withSuccessHandler(function(r){if(r.res.error){alert('กรอกชื่อและจำนวนคน');return}$('an').value=$('ap').value=$('ax').value='';render(r.data)}).withFailureHandler(fail)
+  .staffAdd(PIN,{name:$('an').value,phone:$('ap').value,pax:$('ax').value})}
+try{PIN=sessionStorage.getItem('pin')||''}catch(x){}
+if(PIN)run().staffData(PIN);
+setInterval(function(){if(PIN&&!$('main').classList.contains('hide'))run().staffData(PIN)},5000);
+</script></body></html>
